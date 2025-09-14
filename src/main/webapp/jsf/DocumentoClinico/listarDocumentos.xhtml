@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+<f:metadata>
+  <f:viewAction action="#{documentoClinicoBean.recargar}"/>
+</f:metadata>
+
+<h:head>
+  <title>Documentos Clínicos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+  <style>
+    body { background:#f6f8fb; font-family:'Inter', Arial, sans-serif; margin:0; color:#0a0f1a; }
+    .container { max-width:900px; margin:48px auto; background:#fff; border-radius:18px; box-shadow:0 4px 24px rgba(2,8,23,.08); padding:36px 32px 28px; }
+    h2 { text-align:center; font-size:2rem; margin-bottom:1.2rem; font-weight:700; color:#0A7CA8; }
+    .actions { display:flex; justify-content:space-between; margin-bottom:18px; gap:12px; }
+    .btn { background:#0A7CA8; color:#fff; border:none; padding:10px 22px; border-radius:10px; font-weight:600; font-size:1rem; cursor:pointer; text-decoration:none; transition:background .2s; }
+    .btn:hover { background:#086587; }
+    .p-datatable { width:100%; font-size:1rem; }
+    .p-datatable .p-datatable-thead > tr > th { background:#f6f8fb; color:#0A7CA8; font-weight:600; }
+    .p-datatable .p-datatable-tbody > tr:nth-child(even) > td { background:#f9fbfd; }
+  </style>
+</h:head>
+
+<h:body>
+  <div class="container">
+    <h2>Lista de Documentos Clínicos</h2>
+
+    <div class="actions">
+      <h:link outcome="/index.xhtml" value="🏠 Inicio" styleClass="btn"/>
+      <h:link outcome="/jsf/DocumentoClinico/crearDocumento.xhtml" value="Agregar Documento" styleClass="btn"/>
+    </div>
+
+    <h:form id="formListar">
+      <p:dataTable value="#{documentoClinicoBean.documentos}" var="doc"
+                   paginator="true" rows="10" emptyMessage="No hay documentos registrados"
+                   styleClass="p-datatable" rowHover="true">
+        <p:column headerText="ID" sortBy="#{doc.id}">
+          <h:outputText value="#{doc.id}"/>
+        </p:column>
+        <p:column headerText="Título" sortBy="#{doc.titulo}" filterBy="#{doc.titulo}" filterMatchMode="contains">
+          <h:outputText value="#{doc.titulo}"/>
+        </p:column>
+        <p:column headerText="Descripción" filterBy="#{doc.descripcion}" filterMatchMode="contains">
+          <h:outputText value="#{doc.descripcion}"/>
+        </p:column>
+        <p:column headerText="Fecha" sortBy="#{doc.fecha}">
+          <h:outputText value="#{doc.fecha}"/>
+        </p:column>
+      </p:dataTable>
+    </h:form>
+  </div>
+</h:body>
+</html>

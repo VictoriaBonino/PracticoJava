@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Agregar Documento Clínico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+    <style>
+        body { background:#f6f8fb; font-family:'Inter', Arial, sans-serif; margin:0; color:#0a0f1a; }
+        .container { max-width:480px; margin:48px auto; background:#fff; border-radius:18px; box-shadow:0 4px 24px rgba(2,8,23,.08); padding:36px 32px 28px; }
+        h2 { text-align:center; font-size:2rem; margin-bottom:1.2rem; font-weight:700; color:#0A7CA8; }
+        .form-row { display:flex; flex-direction:column; gap:18px; margin-bottom:18px; }
+        label { font-weight:600; margin-bottom:4px; }
+        input, textarea, .ui-inputfield { width:100%; padding:10px; border:1px solid #e5eaf0; border-radius:10px; font-size:1rem; font-family:inherit; background:#f9fbfd; }
+        .actions { display:flex; justify-content:space-between; align-items:center; margin-top:18px; }
+        .btn { background:#0A7CA8; color:#fff; border:none; padding:10px 22px; border-radius:10px; font-weight:600; font-size:1rem; cursor:pointer; transition:background .2s; }
+        .btn:hover { background:#086587; }
+        .back-link { color:#0A7CA8; text-decoration:none; font-weight:600; font-size:.98rem; }
+        .back-link:hover { text-decoration:underline; }
+        .messages { margin-bottom:10px; }
+    </style>
+</h:head>
+
+<h:body>
+  <div class="container">
+    <h2>Agregar Documento Clínico</h2>
+
+    <h:form id="formCrear">
+      <div class="form-row">
+        <label for="titulo">Título</label>
+        <h:inputText id="titulo" value="#{documentoClinicoBean.nuevo.titulo}" required="true"
+                     requiredMessage="El título es obligatorio"/>
+      </div>
+
+      <div class="form-row">
+        <label for="descripcion">Descripción</label>
+        <h:inputTextarea id="descripcion" value="#{documentoClinicoBean.nuevo.descripcion}" required="true" rows="3"
+                         requiredMessage="La descripción es obligatoria"/>
+      </div>
+
+      <div class="form-row">
+        <label for="fecha">Fecha</label>
+        <p:datePicker id="fecha" value="#{documentoClinicoBean.nuevo.fecha}"
+                      pattern="yyyy-MM-dd" showIcon="true" style="width:100%">
+          <f:convertDateTime type="localDate" pattern="yyyy-MM-dd"/>
+        </p:datePicker>
+      </div>
+
+      <div class="messages"><h:messages/></div>
+
+      <div class="actions">
+        <h:link outcome="/jsf/DocumentoClinico/listarDocumentos.xhtml" value="Volver a la lista" styleClass="back-link"/>
+        <p:commandButton value="Agregar" action="#{documentoClinicoBean.crear}" ajax="false" styleClass="btn"/>
+      </div>
+    </h:form>
+  </div>
+</h:body>
+</html>

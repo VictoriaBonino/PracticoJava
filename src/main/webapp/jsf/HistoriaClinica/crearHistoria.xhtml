@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Crear Historia Clínica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+    <style>
+        body { background: #f6f8fb; font-family: 'Inter', Arial, sans-serif; margin: 0; color: #0a0f1a; }
+        .container { max-width: 480px; margin: 48px auto; background: #fff; border-radius: 18px; box-shadow: 0 4px 24px 0 rgba(2,8,23,0.08); padding: 36px 32px 28px 32px; }
+        h2 { text-align: center; font-size: 2rem; margin-bottom: 1.2rem; font-weight: 700; color: #0A7CA8; }
+        .form-row { display: flex; flex-direction: column; gap: 18px; margin-bottom: 18px; }
+        label { font-weight: 600; margin-bottom: 4px; }
+        input, textarea, .ui-inputfield { width: 100%; padding: 10px; border: 1px solid #e5eaf0; border-radius: 10px; font-size: 1rem; font-family: inherit; background: #f9fbfd; }
+        .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+        .btn { background: #0A7CA8; color: #fff; border: none; padding: 10px 22px; border-radius: 10px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: background 0.2s; }
+        .btn:hover { background: #086587; }
+        .back-link { color: #0A7CA8; text-decoration: none; font-weight: 600; font-size: 0.98rem; }
+        .back-link:hover { text-decoration: underline; }
+        .messages { margin-bottom: 10px; }
+    </style>
+</h:head>
+<h:body>
+    <div class="container">
+        <h2>Crear Historia Clínica</h2>
+        <h:form id="formCrearHistoria">
+            <div class="form-row">
+                <label for="paciente">Paciente</label>
+                <h:inputText id="paciente" value="#{historiaClinicaBean.nuevo.paciente}" required="true"/>
+            </div>
+            <div class="form-row">
+                <label for="fechaApertura">Fecha de Apertura</label>
+                <p:datePicker id="fechaApertura" value="#{historiaClinicaBean.nuevo.fechaApertura}" pattern="yyyy-MM-dd" required="true" showIcon="true" style="width:100%"/>
+            </div>
+            <div class="form-row">
+                <label for="fechaUltimaActualizacion">Fecha Última Actualización</label>
+                <p:datePicker id="fechaUltimaActualizacion" value="#{historiaClinicaBean.nuevo.fechaUltimaActualizacion}" pattern="yyyy-MM-dd" required="true" showIcon="true" style="width:100%"/>
+            </div>
+            <div class="messages">
+                <h:messages/>
+            </div>
+            <div class="actions">
+                <h:commandLink value="Volver a la lista" action="listarHistorias.xhtml?faces-redirect=true" styleClass="back-link"/>
+                <p:commandButton value="Crear" action="#{historiaClinicaBean.crear}" update=":formCrearHistoria" ajax="true" styleClass="btn"/>
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</html>

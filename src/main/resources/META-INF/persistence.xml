@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             version="3.0">
+
+  <persistence-unit name="defaultPU" transaction-type="JTA">
+    <jta-data-source>java:/Practico1</jta-data-source>
+
+    <class>com.java.entities.UsuarioSalud</class>
+    <class>com.java.entities.DocumentoClinico</class>
+    <class>com.java.entities.PrestadorSalud</class>
+    <class>com.java.entities.HistoriaClinica</class>
+    <class>com.java.entities.TrabajadorSalud</class>
+
+    <properties>
+      <!-- Generar esquema automáticamente -->
+      <property name="jakarta.persistence.schema-generation.database.action" value="create"/>
+      <property name="jakarta.persistence.schema-generation.create-source" value="metadata"/>
+      <property name="jakarta.persistence.schema-generation.drop-source" value="metadata"/>
+      <!-- Opcional: para ver SQL en logs -->
+      <property name="jakarta.persistence.jdbc.show_sql" value="true"/>
+      <property name="hibernate.format_sql" value="true"/>
+
+      <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+    </properties>
+  </persistence-unit>
+</persistence>
